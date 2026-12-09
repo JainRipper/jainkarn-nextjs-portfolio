@@ -11,10 +11,10 @@ export const profile: Profile = {
   summary:
     "Frontend Software Engineer with 8+ years of experience building production web applications, specialising in React, TypeScript, JavaScript and modern frontend engineering.",
   summaryDetails: [
-    "Most recently at Ocean Software, I contributed to the modernisation of FlightPro, an enterprise platform supporting aviation and defence operations. My experience includes developing complex user interfaces, delivering end-to-end features, integrating REST APIs and collaborating closely with cross-functional teams.",
-    "I bring hands-on expertise in state management, frontend design patterns, automated testing and Agile delivery. I'm passionate about solving complex problems, writing maintainable code and continuously improving engineering practices through collaboration and knowledge sharing.",
-    "Beyond engineering, I organise Thai IT networking meetups in Melbourne, connecting technology professionals and supporting Thai job seekers exploring careers in Australia's tech industry.",
-    "I'm open to Frontend Engineer, Senior Frontend Engineer and Software Engineer opportunities, particularly remote or flexible roles. Always happy to connect with recruiters, hiring managers and fellow engineers.",
+    "I’m a Melbourne-based software engineer specialising in frontend development and modern web technologies.",
+    "My professional experience spans enterprise software, aviation, government websites and operational management systems.",
+    "I enjoy solving complex problems, developing reusable and maintainable solutions, collaborating with cross-functional teams and mentoring other developers.",
+    "Outside of work, I’m passionate about fitness, artificial intelligence, continuous learning and building my own digital products.",
   ],
   heroTechStack: [
     "React",

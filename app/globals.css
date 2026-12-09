@@ -220,6 +220,9 @@ h1 {
   line-height: 0.98;
   letter-spacing: -0.055em;
 }
+.hero-name {
+  color: var(--accent);
+}
 .hero-title {
   margin: 10px 0 20px;
   color: var(--muted);

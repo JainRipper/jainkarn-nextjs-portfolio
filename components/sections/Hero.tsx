@@ -4,7 +4,9 @@ import { profile } from "@/data/profile";
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Hi, I’m {profile.firstName}.</h1>
+      <h1 id="hero-title">
+        Hi, I’m <span className="hero-name">{profile.firstName}</span>.
+      </h1>
       <p className="hero-title">{profile.title}</p>
       <details className="expandable-copy hero-summary">
         <summary>
@@ -16,9 +18,6 @@ export function Hero() {
           {profile.summaryDetails.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <p>
-            <strong>Tech stack:</strong> {profile.heroTechStack.join(", ")}.
-          </p>
         </div>
       </details>
       <div className="hero-actions">

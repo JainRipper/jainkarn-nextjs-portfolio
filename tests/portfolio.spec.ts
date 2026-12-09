@@ -83,6 +83,22 @@ test("shows link hints and removes the About section", async ({ page }) => {
   ).toHaveAttribute("title", "Visit Ocean Software website");
 });
 
+test("uses the accent name and About copy in the hero", async ({ page }) => {
+  await expect(page.locator(".hero-name")).toHaveText("Jainkarn");
+  await expect(page.locator(".hero-name")).toHaveCSS(
+    "color",
+    "rgb(134, 239, 172)",
+  );
+  await page.locator(".hero-summary > summary").click();
+  await expect(
+    page.getByText("I’m a Melbourne-based software engineer", { exact: false }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Most recently at Ocean Software", { exact: false }),
+  ).toHaveCount(0);
+  await expect(page.getByText("Tech stack:", { exact: false })).toHaveCount(0);
+});
+
 test("shows university logos and the Monash academic project", async ({
   page,
 }) => {
