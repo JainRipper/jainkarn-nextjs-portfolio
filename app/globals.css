@@ -58,6 +58,7 @@ svg {
 
 .page-shell {
   position: relative;
+  overflow: clip;
   max-width: 960px;
   min-height: calc(100vh - 24px);
   margin: 12px auto;
@@ -77,6 +78,34 @@ svg {
   border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: var(--shadow);
+}
+.pointer-spotlight {
+  --pointer-x: 50%;
+  --pointer-y: 180px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 440px;
+  height: 440px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 11%, transparent) 0,
+    color-mix(in srgb, var(--accent) 5%, transparent) 38%,
+    transparent 72%
+  );
+  transform: translate3d(
+    calc(var(--pointer-x) - 50%),
+    calc(var(--pointer-y) - 50%),
+    0
+  );
+  transition: opacity 220ms ease;
+  will-change: transform, opacity;
+}
+.pointer-spotlight.is-visible {
+  opacity: 1;
 }
 .page-shell::before,
 .page-shell::after {
@@ -346,6 +375,9 @@ h1 {
   font-size: 0.8rem;
 }
 .project-card {
+  --card-pointer-x: 50%;
+  --card-pointer-y: 50%;
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(300px, 1.1fr);
   gap: 24px;
@@ -357,6 +389,28 @@ h1 {
   );
   border: 1px solid var(--border);
   border-radius: 11px;
+}
+.project-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0;
+  background: radial-gradient(
+    circle 220px at var(--card-pointer-x) var(--card-pointer-y),
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent 72%
+  );
+  border-radius: inherit;
+  transition: opacity 180ms ease;
+}
+.project-card > * {
+  position: relative;
+  z-index: 1;
+}
+.project-card.is-pointer-active::before {
+  opacity: 1;
 }
 .project-image-wrap {
   position: relative;
@@ -865,5 +919,16 @@ details ul {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+  .pointer-spotlight,
+  .project-card::before {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .pointer-spotlight,
+  .project-card::before {
+    display: none;
   }
 }

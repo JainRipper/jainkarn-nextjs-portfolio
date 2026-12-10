@@ -58,6 +58,54 @@ test("reveals earlier projects two rows at a time", async ({
   await expect(grid.locator(".project-card")).toHaveCount(cardsPerBatch);
 });
 
+test("tracks a subtle pointer and project-card spotlight", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Pointer spotlight is intentionally disabled on touch");
+
+  const spotlight = page.locator(".pointer-spotlight");
+  const card = page.locator(".project-card").first();
+  await card.scrollIntoViewIfNeeded();
+  const cardBox = await card.boundingBox();
+  expect(cardBox).not.toBeNull();
+
+  await page.mouse.move(
+    cardBox!.x + cardBox!.width / 2,
+    cardBox!.y + cardBox!.height / 2,
+  );
+
+  await expect(spotlight).toHaveClass(/is-visible/);
+  await expect(card).toHaveClass(/is-pointer-active/);
+  await expect
+    .poll(() =>
+      card.evaluate((element) =>
+        element.style.getPropertyValue("--card-pointer-x"),
+      ),
+    )
+    .not.toBe("");
+});
+
+test("disables pointer spotlights for reduced motion", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Touch devices do not enable pointer spotlights");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+
+  const card = page.locator(".project-card").first();
+  await card.scrollIntoViewIfNeeded();
+  const cardBox = await card.boundingBox();
+  expect(cardBox).not.toBeNull();
+  await page.mouse.move(cardBox!.x + 20, cardBox!.y + 20);
+
+  await expect(page.locator(".pointer-spotlight")).not.toHaveClass(
+    /is-visible/,
+  );
+  await expect(card).not.toHaveClass(/is-pointer-active/);
+});
+
 test("links company logos and names to their official websites", async ({
   page,
 }) => {

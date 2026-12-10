@@ -6,6 +6,7 @@ import { Education } from "@/components/sections/Education";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
+import { PointerSpotlight } from "@/components/ui/PointerSpotlight";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
         Skip to content
       </a>
       <div id="top" className="page-shell">
+        <PointerSpotlight />
         <Navbar />
         <main id="main-content">
           <Hero />
