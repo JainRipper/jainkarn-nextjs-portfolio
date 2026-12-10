@@ -6,6 +6,7 @@ test.beforeEach(async ({ page }) => {
 
 test("renders the core portfolio sections and project link", async ({
   page,
+  isMobile,
 }) => {
   await expect(
     page.getByRole("heading", { level: 1, name: /Hi, I’m Jainkarn/ }),
@@ -27,7 +28,34 @@ test("renders the core portfolio sections and project link", async ({
       .filter({ hasText: "MyTasker" })
       .getByRole("link", { name: /Live website/ }),
   ).toHaveAttribute("href", "https://mytasker.bid/login");
-  await expect(page.locator(".project-card")).toHaveCount(11);
+  await expect(page.locator(".project-card")).toHaveCount(isMobile ? 3 : 5);
+});
+
+test("reveals earlier projects two rows at a time", async ({
+  page,
+  isMobile,
+}) => {
+  const grid = page.locator("#earlier-project-grid");
+  const cardsPerBatch = isMobile ? 2 : 4;
+
+  await expect(grid.locator(".project-card")).toHaveCount(cardsPerBatch);
+  await expect(page.locator(".archive-project-status")).toContainText(
+    `Showing ${cardsPerBatch} of 10`,
+  );
+
+  await page.getByRole("button", { name: "Show more projects" }).click();
+  await expect(grid.locator(".project-card")).toHaveCount(
+    Math.min(cardsPerBatch * 2, 10),
+  );
+
+  const showMore = page.getByRole("button", { name: "Show more projects" });
+  while (await showMore.isVisible()) {
+    await showMore.click();
+  }
+
+  await expect(grid.locator(".project-card")).toHaveCount(10);
+  await page.getByRole("button", { name: "Show less projects" }).click();
+  await expect(grid.locator(".project-card")).toHaveCount(cardsPerBatch);
 });
 
 test("links company logos and names to their official websites", async ({
@@ -143,6 +171,11 @@ test("links archived projects to their GitHub repositories", async ({
     "https://github.com/JainRipper/controlling-robot",
     "https://github.com/JainRipper/jainkarn-site",
   ];
+
+  const showMore = page.getByRole("button", { name: "Show more projects" });
+  while (await showMore.isVisible()) {
+    await showMore.click();
+  }
 
   for (const repository of repositories) {
     await expect(page.locator(`#projects a[href="${repository}"]`)).toHaveCount(
