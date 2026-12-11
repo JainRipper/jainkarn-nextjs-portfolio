@@ -3,7 +3,7 @@ import type { Profile } from "@/types";
 export const profile: Profile = {
   name: "Jainkarn Pitakkaittikool",
   firstName: "Jainkarn",
-  brand: "jainkarn.dev",
+  brand: "JainKarn",
   title: "Software Engineer & Frontend Developer.",
   location: "Melbourne, Australia",
   workRights: "Australian Citizen",

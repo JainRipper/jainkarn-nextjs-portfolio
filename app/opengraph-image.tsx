@@ -22,7 +22,7 @@ export default function Image() {
       }}
     >
       <div style={{ display: "flex", fontSize: 30, fontWeight: 700 }}>
-        <span style={{ color: "#86efac" }}>JP.</span>&nbsp; jainkarn.dev
+        <span style={{ color: "#86efac" }}>JK.</span>JainKarn
       </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div

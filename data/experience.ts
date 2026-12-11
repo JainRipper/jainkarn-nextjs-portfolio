@@ -6,7 +6,7 @@ export const experience: Experience[] = [
     logo: "/logos/ocean.png",
     companyUrl: "https://ocean.software/",
     role: "Front End Developer & Software Engineer",
-    period: "October 2024 – Present (ending 16 December 2026)",
+    period: "October 2024 – Present",
     project: "FlightPRO enterprise platform",
     description:
       "Develop and maintain a large-scale operational and training management platform for aviation, defence and emergency services, taking end-to-end ownership of frontend features.",

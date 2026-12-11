@@ -8,6 +8,9 @@ test("renders the core portfolio sections and project link", async ({
   page,
   isMobile,
 }) => {
+  await expect(page.getByRole("link", { name: "Back to top" })).toHaveText(
+    "JK.JainKarn",
+  );
   await expect(
     page.getByRole("heading", { level: 1, name: /Hi, I’m Jainkarn/ }),
   ).toBeVisible();
@@ -22,6 +25,9 @@ test("renders the core portfolio sections and project link", async ({
   await expect(
     page.getByRole("heading", { name: "Now Digital" }),
   ).toBeVisible();
+  await expect(
+    page.getByText("(ending 16 December 2026)", { exact: true }),
+  ).toHaveCount(0);
   await expect(
     page
       .locator(".project-card")

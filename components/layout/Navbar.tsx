@@ -23,7 +23,8 @@ export function Navbar() {
         aria-label="Back to top"
         title="Back to top"
       >
-        <span>JP.</span> {profile.brand}
+        <span>JK.</span>
+        {profile.brand}
       </a>
       <nav
         aria-label="Primary navigation"
