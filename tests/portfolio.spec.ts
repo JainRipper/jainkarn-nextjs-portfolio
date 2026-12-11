@@ -86,6 +86,34 @@ test("tracks a subtle pointer and project-card spotlight", async ({
     .not.toBe("");
 });
 
+test("keeps the navigation surface consistent under the pointer spotlight", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Pointer spotlight is intentionally disabled on touch");
+
+  const header = page.locator("header.site-header");
+  const themeButton = page
+    .getByRole("button", { name: "Switch to light theme" })
+    .first();
+  const buttonBox = await themeButton.boundingBox();
+  expect(buttonBox).not.toBeNull();
+
+  const backgroundBefore = await header.evaluate(
+    (element) => getComputedStyle(element).backgroundColor,
+  );
+  await page.mouse.move(
+    buttonBox!.x + buttonBox!.width / 2,
+    buttonBox!.y + buttonBox!.height / 2,
+  );
+  const backgroundAfter = await header.evaluate(
+    (element) => getComputedStyle(element).backgroundColor,
+  );
+
+  expect(backgroundBefore).not.toBe("rgba(0, 0, 0, 0)");
+  expect(backgroundAfter).toBe(backgroundBefore);
+});
+
 test("disables pointer spotlights for reduced motion", async ({
   page,
   isMobile,
