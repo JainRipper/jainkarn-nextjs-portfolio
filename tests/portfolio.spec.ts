@@ -37,6 +37,13 @@ test("renders the core portfolio sections and project link", async ({
   await expect(page.locator(".project-card")).toHaveCount(isMobile ? 3 : 5);
 });
 
+test("serves the JK favicon", async ({ request }) => {
+  const response = await request.get("/favicon.svg");
+
+  expect(response.ok()).toBe(true);
+  expect(await response.text()).toContain("<title>JK</title>");
+});
+
 test("reveals earlier projects two rows at a time", async ({
   page,
   isMobile,
