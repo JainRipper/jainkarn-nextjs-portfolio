@@ -3,7 +3,7 @@ import type { Education } from "@/types";
 export const education: Education[] = [
   {
     institution: "Monash University",
-    logo: "/logos/monash.jfif",
+    logo: "/logos/monash.png",
     logoAlt: "Monash University crest",
     qualification: "Master of Business Information Systems",
     period: "2014–2016",
@@ -13,7 +13,7 @@ export const education: Education[] = [
   },
   {
     institution: "Mahidol University",
-    logo: "/logos/mahidol.jfif",
+    logo: "/logos/mahidol.png",
     logoAlt: "Mahidol University emblem",
     qualification: "Bachelor of Computer Engineering",
     period: "2003–2007",

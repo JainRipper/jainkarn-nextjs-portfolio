@@ -206,7 +206,23 @@ test("uses the accent name and About copy in the hero", async ({ page }) => {
 test("shows university logos and the Monash academic project", async ({
   page,
 }) => {
-  await expect(page.locator("#education .education-logo img")).toHaveCount(2);
+  const universityLogos = page.locator("#education .education-logo img");
+
+  await expect(universityLogos).toHaveCount(2);
+  await expect(universityLogos.nth(0)).toHaveAttribute("src", /monash\.png/);
+  await expect(universityLogos.nth(1)).toHaveAttribute("src", /mahidol\.png/);
+
+  for (const logo of await universityLogos.all()) {
+    await logo.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        logo.evaluate(
+          (image: HTMLImageElement) => image.complete && image.naturalWidth > 0,
+        ),
+      )
+      .toBe(true);
+  }
+
   await expect(
     page.getByText("Academic Project:", { exact: false }),
   ).toContainText("Trip Planner");
